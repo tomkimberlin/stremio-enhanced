@@ -1,0 +1,35 @@
+# Sources and release boundaries
+
+[Stremio Enhanced](../README.md) · Reviewed 14 December 2026 UTC
+
+## What this preview contains
+
+- The independently written format order, language matching and subtitle format identification used in the private test.
+- An independent autoplay reference model, its virtual clock and synthetic checks. The model illustrates the decision. The TV app supplies its own transition lifecycle.
+- A local file verifier, documentation and an original decision diagram.
+
+No Android application, upstream code, generated host declarations, app-specific patch, native artwork, native UI captures, media files, accounts or signing material are included. The review script works without external Python packages. The optional tests use a JDK you provide.
+
+## Reference input
+
+| Field | Verified value |
+| --- | --- |
+| Official channel | [Stable Android TV entry](https://api.strem.io/config), `android_tv` |
+| Reference file | Android TV 1.14.1, version code `104545729`, `arm64-v8a` |
+| File size | 78,091,022 bytes |
+| File SHA-256 | `5c88fd9931e5f2430599c0f915931a18517f509778a3aa0016cc20ea5ee19e28` |
+| Observed public signing certificate SHA-256 | `7e6a979c968f771e3fbcf2c2e8718ce61e708d87caf91fc13e2d4c19a8022c6b` |
+
+The stable feed, official download host, local file hash, Android v2 signature, package, version, ABI and TV launcher were checked together. The static [downloads page](https://www.stremio.com/downloads) returned older labels during review. A file name or an older page label alone is insufficient. The optional `--base` check only compares local size and bytes against this exact reference.
+
+## Why the TV binding is private
+
+[Stremio’s terms](https://www.stremio.com/tos) §7.11 describe GPL rights for source code and the need to preserve copyright and license notices. §§5.4.1 and 7.10 also address protected information, interfaces, components and branding. The terms do not identify a GPL version or the release-specific source tree and licenses for all materials in this TV application.
+
+[Stremio describes the Android TV app as native Kotlin](https://www.stremio.com/technology). The [core](https://github.com/Stremio/stremio-core/blob/development/LICENSE.md) has an MIT license. The [Kotlin bindings](https://github.com/Stremio/stremio-core-kotlin/blob/2a8083f1026603e7c49f104473340d110902a72c/stremio-core-kotlin/build.gradle.kts) build a library. [Web](https://github.com/Stremio/stremio-web/blob/development/LICENSE.md) has a separate GPL license. [Media3](https://github.com/Stremio/media) is a media library. None establishes the terms for the complete TV package.
+
+A review of the [official public repositories](https://github.com/orgs/Stremio/repositories) did not locate corresponding application source for Android TV 1.14.1. The seven explicitly named license files in the reference package were AndroidX Apache 2.0 notices. That limited inventory cannot establish every bundled component’s license.
+
+A public app-specific release needs a verified right to share the exact binding and any redistributed materials. Corresponding source, applicable license and build information for this TV release, or explicit permission covering the proposed distribution, would allow that review. Native screenshots, naming and artwork need their own review. No permission to redistribute a packaged client is implied here.
+
+The license for the independent files remains an author decision before publication. No upstream license is assigned to them by this preview.
