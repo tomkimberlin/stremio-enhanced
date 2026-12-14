@@ -1,12 +1,16 @@
-# 0.1.0-rc.1 · Stremio Enhanced for Android TV
+# 0.2.0-rc.1 · Stremio Enhanced for Android TV
 
 [Overview](../README.md) · [Controls](guide.md) · [Verify the APK](../SECURITY.md)
 
 The release APK is a modified build of Stremio Android TV 1.14.1 for ARM64. Its package ID is `local.tv.se.app` and its Android version code is `104545729`. The GitHub source archives contain the independent playback rules, tests and documentation. They cannot build the APK.
 
+## New in 0.2.0-rc.1
+
+**Avoid commentary tracks** is an optional setting for the built-in ExoPlayer. It checks for commentary and audio description during automatic selection and prefers a supported regular track in the same language. It starts off, including on upgrades. Manual and saved choices take priority.
+
 ## Installation and updates
 
-Open the verified APK with the TV’s package installer. Launch **Stremio Enhanced** separately from the official client. It starts with fresh app data. To undo the playback changes, choose **Settings → Enhancements → Reset enhancements → Restore Stremio defaults**.
+Open the verified APK with the TV’s package installer. If you have Enhanced 0.1.0-rc.1, choose **Update**. The package ID and signing certificate match the previous release. Android still reports the base version as 1.14.1. A fresh installation has its own data and runs alongside the official app. To undo the playback changes, choose **Settings → Enhancements → Reset enhancements → Restore Stremio defaults**.
 
 Keep your existing client. An update to Enhanced needs the same application ID, a compatible version and a matching signer. Stop on any signature conflict. There is no automatic update channel.
 
@@ -15,7 +19,7 @@ Keep your existing client. An update to Enhanced needs the same application ID, 
 | Command | Requirements | Result |
 | --- | --- | --- |
 | `python3 review.py` | Python 3.9+ | Check the source inventory |
-| `python3 review.py --test` | Python 3.9+ and JDK 17+ | Run 407 format-order checks, 40 playback checks and the README example |
+| `python3 review.py --test` | Python 3.9+ and JDK 17+ | Run 36 audio checks, 407 format-order checks, 40 playback checks and the README example |
 | `python3 review.py --base "/path/to/base.apk"` | Python 3.9+ and an external file | Compare size and SHA-256 against the original, unmodified input |
 
 Add `--json` for one machine-readable result. Success exits with 0, a failed check with 1, and invalid command syntax with 2. The release check was run on an Apple Silicon Mac with Python 3.9 and JDK 21. Other host platforms have not been tested.
@@ -23,6 +27,10 @@ Add `--json` for one machine-readable result. Success exits with 0, a failed che
 ## Android TV evaluation
 
 The signed release passed signature, alignment and package checks. Its unsigned contents match the emulator-tested build. The test build used a different signing key.
+
+On an offline Android TV API 34 ARM64 emulator, the built-in player selected “Director’s Comments” in one test clip and “Audio Description” in another. Turning the option on selected the English main mix in both clips, skipping French dialogue. Manually selected commentary stayed selected through a seek. The preference survived a relaunch, and resetting restored the original choices.
+
+### Earlier subtitle and autoplay tests on 0.1.0-rc.1
 
 The reference client targets Android TV **1.14.1 ARM64**. The package declares a minimum of Android API 24. Playback testing used an Android TV API 34 ARM64 emulator, a matching test signer, a local test navigation container, synthetic episodes and staged timing. The official client’s built-in player supplied the decoder and track state. No account was linked.
 

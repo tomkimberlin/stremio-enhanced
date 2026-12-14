@@ -2,7 +2,15 @@
 
 [Stremio Enhanced](../README.md) · [Release status](release-notes.md)
 
-Open **Stremio Enhanced** on Android TV. These controls are available in the [release APK](https://github.com/tomkimberlin/stremio-enhanced/releases/tag/v0.1.0-rc.1).
+Open **Stremio Enhanced** on Android TV. These controls are available in the [release APK](https://github.com/tomkimberlin/stremio-enhanced/releases/tag/v0.2.0-rc.1).
+
+## Avoid commentary tracks
+
+Open **Settings → Enhancements → Avoid commentary tracks → On**. Start a video with the built-in ExoPlayer. When automatic selection lands on commentary or audio description, Enhanced looks for the first supported regular track in the same language.
+
+For example, if the choices are English commentary, French dialogue and English dialogue, the player can switch from the commentary to English dialogue. If French is the only alternative, it keeps the English track.
+
+You can still select commentary manually. Saved audio choices take priority. The setting relies on track labels and role flags, so it can miss unlabeled commentary. It leaves unknown languages alone. Leave it off if you rely on automatic audio description.
 
 ## Set a subtitle order
 
@@ -32,7 +40,7 @@ A format name does not guarantee that the player can decode every container vari
 
 Open **Settings → Enhancements → Next-episode autoplay → Use autoplay fix**. This keeps an existing transition pending when the previous stream metadata is temporarily absent. It does not choose a different source, force an episode to play, or turn normal autoplay on.
 
-To turn off just the fix, choose **Stremio default**. To clear only the order, choose **Clear list (No preference)** in the format menu. **Reset enhancements → Restore Stremio defaults** resets both controls and leaves the regular player settings alone.
+To turn off just the fix, choose **Stremio default**. To clear only the order, choose **Clear list (No preference)** in the format menu. **Reset enhancements → Restore Stremio defaults** resets all three controls and leaves the regular player settings alone.
 
 ## If something looks wrong
 

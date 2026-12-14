@@ -23,6 +23,8 @@ SOURCES = (
     "src/tv/enhancements/Autoplay.java",
     "src/tv/enhancements/PgsPreference.java",
     "src/tv/enhancements/SubtitleFormat.java",
+    "src/AudioPreference.java",
+    "tests/AudioPreferenceTest.java",
     "src/FormatOrder.java",
     "tests/Fixture.java",
     "tests/PlaybackTest.java",
@@ -92,10 +94,12 @@ def tests():
                 "application/pgs,fra,0,0,0,1", "application/pgs,eng,0,0,0,1"),
             run(java, "-cp", tmp, "FormatOrderTest"),
             run(java, "-cp", tmp, "PreferenceExample"),
+            run(java, "-cp", tmp, "AudioPreferenceTest"),
         ]
         require(results[0].startswith("40 playback checks passed")
                 and results[1].startswith("407 order, legacy and eligibility checks passed")
-                and results[2].startswith("English ASS"), "Unexpected test results.")
+                and results[2].startswith("English ASS")
+                and results[3].startswith("36 audio preference checks passed"), "Unexpected test results.")
         return results
 
 

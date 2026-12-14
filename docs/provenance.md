@@ -4,7 +4,7 @@
 
 ## What the Git repository contains
 
-- The independently written format order, language matching and subtitle format identification used in the emulator test.
+- The audio label and language checks, plus the independently written format order, language matching and subtitle format identification used in the emulator test.
 - An independent autoplay reference model, its virtual clock and synthetic checks. The model illustrates the decision. The TV app supplies its own transition lifecycle.
 - A local file verifier, documentation and an original decision diagram.
 
