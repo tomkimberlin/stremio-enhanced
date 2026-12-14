@@ -2,13 +2,13 @@
 
 [Stremio Enhanced](../README.md) · Reviewed 14 December 2026 UTC
 
-## What this preview contains
+## What the Git repository contains
 
-- The independently written format order, language matching and subtitle format identification used in the private test.
+- The independently written format order, language matching and subtitle format identification used in the emulator test.
 - An independent autoplay reference model, its virtual clock and synthetic checks. The model illustrates the decision. The TV app supplies its own transition lifecycle.
 - A local file verifier, documentation and an original decision diagram.
 
-No Android application, upstream code, generated host declarations, app-specific patch, native artwork, native UI captures, media files, accounts or signing material are included. The review script works without external Python packages. The optional tests use a JDK you provide.
+No Android application, upstream code, generated host declarations, app-specific patch, native artwork, native UI captures, media files, accounts or signing material are included in the source tree. The review script works without external Python packages. The optional tests use a JDK you provide.
 
 ## Reference input
 
@@ -22,7 +22,11 @@ No Android application, upstream code, generated host declarations, app-specific
 
 The stable feed, official download host, local file hash, Android v2 signature, package, version, ABI and TV launcher were checked together. The static [downloads page](https://www.stremio.com/downloads) returned older labels during review. A file name or an older page label alone is insufficient. The optional `--base` check only compares local size and bytes against this exact reference.
 
-## Why the TV binding is private
+## What the APK contains
+
+The release asset is a repackaged copy of the reference app with a different application ID, launcher artwork, settings, playback changes and signing identity. It retains the bundled native libraries and license notices. The public Java examples cover only part of that build.
+
+## Source availability and licensing
 
 [Stremio’s terms](https://www.stremio.com/tos) §7.11 describe GPL rights for source code and the need to preserve copyright and license notices. §§5.4.1 and 7.10 also address protected information, interfaces, components and branding. The terms do not identify a GPL version or the release-specific source tree and licenses for all materials in this TV application.
 
@@ -30,6 +34,4 @@ The stable feed, official download host, local file hash, Android v2 signature, 
 
 A review of the [official public repositories](https://github.com/orgs/Stremio/repositories) did not locate corresponding application source for Android TV 1.14.1. The seven explicitly named license files in the reference package were AndroidX Apache 2.0 notices. That limited inventory cannot establish every bundled component’s license.
 
-A public app-specific release needs a verified right to share the exact binding and any redistributed materials. Corresponding source, applicable license and build information for this TV release, or explicit permission covering the proposed distribution, would allow that review. Native screenshots, naming and artwork need their own review. No permission to redistribute a packaged client is implied here.
-
-The license for the independent files remains an author decision before publication. No upstream license is assigned to them by this preview.
+Redistribution permission for the complete modified APK has not been independently verified. This project grants no new license for the independent source files. Existing third-party terms and notices remain in effect.

@@ -2,7 +2,7 @@
 
 [Stremio Enhanced](../README.md) · [Release status](release-notes.md)
 
-These controls were tested in a private Android TV build. The official app and this source preview do not add them to your device.
+Open **Stremio Enhanced** on Android TV. These controls are available in the [release APK](https://github.com/tomkimberlin/stremio-enhanced/releases/tag/v0.1.0-rc.1).
 
 ## Set a subtitle order
 
@@ -36,8 +36,8 @@ To turn off just the fix, choose **Stremio default**. To clear only the order, c
 
 ## If something looks wrong
 
-- **No Enhancements section** — Check which app is open. The stock client lacks the private controls. Running the source checks does not install them.
+- **No Enhancements section** — Check which app is open. The official client lacks these controls. Running the source checks does not install them.
 - **The wrong format stays selected** — Check the active player, subtitle language, forced flag and manual selection first. Return to automatic mode and start a new item. A higher-ranked track arriving after the startup window will not interrupt playback.
 - **Next episode still shows the list** — Confirm normal autoplay is on and a matching stream exists. The fix leaves empty and unmatched results to the player.
-- **The APK check stops** — The input must be the exact official Android TV ARM64 file. Another package, release, split install or CPU build will differ. Keep your installed app. Do not change the expected hash.
+- **The optional source check with `--base` stops** — The input must be the exact official Android TV ARM64 file. Another package, release, split install or CPU build will differ. Keep your installed app. Do not change the expected hash.
 - **The tests cannot start** — Check `java -version` and `javac -version`. Both should be 17 or newer. The basic file check only requires Python.

@@ -1,16 +1,28 @@
-# Safe testing and reports
+# Verify the Android TV release
 
-The source check runs offline. If you choose `--base`, use a local file outside this repository. No command needs root, a device connection, account access or a security-setting change.
-
-Compare the archive’s SHA-256 with a separately trusted value before running source. `SHA256SUMS` detects changes relative to the included inventory. It cannot establish who produced an archive.
-
-With both the source ZIP and its `.sha256` file in one folder, use the following command on macOS. Check the printed hash against the value you received separately. The second command checks for a damaged or incomplete download.
+Download `Stremio-Enhanced-1.14.1-arm64-v8a.apk` and its `.sha256` file from [the release](https://github.com/tomkimberlin/stremio-enhanced/releases/tag/v0.1.0-rc.1). In the download folder on macOS, run the following command.
 
 ```sh
-shasum -a 256 Stremio-Enhanced-0.1.0-rc.1-source.zip
-shasum -a 256 -c Stremio-Enhanced-0.1.0-rc.1-source.zip.sha256
+shasum -a 256 -c Stremio-Enhanced-1.14.1-arm64-v8a.apk.sha256
 ```
 
-Stop if either check fails. Extract the ZIP into its own directory. Keep the checksum inventory in that folder.
+Compare the APK against these fingerprints. Stop if a value differs or Android reports a signature conflict. Keep any existing installation and its data.
+
+| SHA-256 | Expected value |
+| --- | --- |
+| Release APK | `3f0f67f9c97de6ca312ab57ac71b9ffd280643fc8d3becbc6b4d14232c137acc` |
+| Release signing certificate | `9e3ba1c11de1acced5f4a6f3d4115e657cca81c1bb798270f94ef441a6ca5ab1` |
+
+With Android SDK Build Tools, you can also check the signature and certificate.
+
+```sh
+apksigner verify --verbose --print-certs Stremio-Enhanced-1.14.1-arm64-v8a.apk
+```
+
+The checksum detects download errors. For updates, compare the signer with a previously trusted copy. This build has its own signing identity.
+
+## Source checks and reports
+
+`SHA256SUMS` lists the files in the source preview. Run `shasum -a 256 -c SHA256SUMS` from the repository root on macOS. The optional `review.py --base` check recognizes only the original input APK. It will reject the modified release.
 
 For a reproducible report, include only the source version, operating system, Java and Python major versions, and a short description using invented track names. Never include credentials, signing files, full console logs, media, account codes, user profiles, app packages or private network details. Keep sensitive reports private.

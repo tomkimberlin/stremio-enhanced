@@ -1,12 +1,18 @@
 # Stremio Enhanced
 
-**Android TV only** · Unofficial · Source preview
+**Unofficial Android TV build · ARM64 · Based on Stremio 1.14.1**
 
-Rank the subtitle formats you prefer in your language. Let the player wait for a late next-episode match. Both options start at Stremio’s defaults.
+Rank subtitle formats in your chosen language and give a late next-episode match time to arrive. Both options start at Stremio’s defaults.
 
-**What you can run here**
+**[Download the APK](https://github.com/tomkimberlin/stremio-enhanced/releases/download/v0.1.0-rc.1/Stremio-Enhanced-1.14.1-arm64-v8a.apk)** · [Release notes and checksum](https://github.com/tomkimberlin/stremio-enhanced/releases/tag/v0.1.0-rc.1) · [Verify the download](SECURITY.md)
 
-This preview contains the playback rules, synthetic tests and a local compatibility check. There is no installable app or TV patch in this repository. The [release notes](docs/release-notes.md) explain what was tested and what still needs clearance.
+## Install on Android TV
+
+1. Use an ARM64 TV running Android 7.0 or later. Download the APK above and verify its checksum.
+2. Open the APK with the TV’s package installer. **Stremio Enhanced** installs separately from the official app and uses its own data. Keep your existing installation.
+3. Launch **Stremio Enhanced** and open **Settings → Enhancements**. Choose either option or use both.
+
+This release candidate was evaluated on an Android TV emulator with synthetic episodes. Signed-in playback and physical TVs remain unverified.
 
 ## How it works
 
@@ -21,24 +27,18 @@ For example, rank **PGS → ASS / SSA → SRT**. If the only PGS track is French
 
 [Remote guide](docs/guide.md) · [Compatibility and testing](docs/release-notes.md) · [Sources and rights](docs/provenance.md)
 
-## Try it locally
+## Run the playback checks
 
-[Verify the archive](SECURITY.md) before running it. From the extracted folder, use Python 3.9+ and a JDK 17+ on your path.
+The source here covers the independent playback rules, example and tests. The Android integration and full app build are outside this repository. Use the APK above to install the app.
+
+With Python 3.9+ and JDK 17+ on your path, run the following command from the repository root.
 
 ```sh
 python3 review.py --test
 ```
 
-The example and tests run offline. They use synthetic track information and a virtual clock. No account, TV, Android SDK or video file is needed.
-
-To verify just the source files, run `python3 review.py`. To compare a local Android TV APK against the reviewed **1.14.1 ARM64** file, keep it outside the project and run the following command. This step needs only Python.
-
-```sh
-python3 review.py --base "/path/to/official-android-tv.apk"
-```
-
-The checker reads the file locally. It never downloads, unpacks, changes or installs an app. A match identifies the file and says nothing about redistribution rights.
+The tests run offline with synthetic tracks and a virtual clock. See [release notes](docs/release-notes.md) for the optional check of the original input APK.
 
 ---
 
-This independent project has no affiliation with or endorsement from Stremio. Get the official app from [Stremio](https://www.stremio.com/downloads). Never attach an APK, signing key, account code or stream URL to a report. See [safe reporting](SECURITY.md).
+This project has no affiliation with or endorsement from Stremio. Get the official app from [Stremio](https://www.stremio.com/downloads). See [safe reporting](SECURITY.md) before opening an issue.
