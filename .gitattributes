@@ -4,4 +4,4 @@
 *.py text eol=lf
 *.svg text eol=lf
 SHA256SUMS text eol=lf
-docs/screenshots/*.png binary
+docs/screenshots/**/*.png binary

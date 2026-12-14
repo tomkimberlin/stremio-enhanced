@@ -19,15 +19,19 @@ DOCUMENTS = (
     ".gitattributes", ".gitignore", "README.md", "SECURITY.md", "review.py",
     "docs/brand/icon.svg",
     "docs/brand/wordmark.svg",
-    "docs/screenshots/add-format.png",
-    "docs/screenshots/autoplay.png",
-    "docs/screenshots/avoid-commentary.png",
-    "docs/screenshots/choose-format.png",
-    "docs/screenshots/edit-format.png",
-    "docs/screenshots/enhancements.png",
-    "docs/screenshots/enhancements-mobile.png",
-    "docs/screenshots/reset.png",
-    "docs/screenshots/subtitle-order.png",
+    "docs/screenshots/v0.3.0-rc.1/add-format.png",
+    "docs/screenshots/v0.3.0-rc.1/audio-order.png",
+    "docs/screenshots/v0.3.0-rc.1/audio-priority.png",
+    "docs/screenshots/v0.3.0-rc.1/autoplay.png",
+    "docs/screenshots/v0.3.0-rc.1/avoid-commentary.png",
+    "docs/screenshots/v0.3.0-rc.1/choose-format.png",
+    "docs/screenshots/v0.3.0-rc.1/edit-format.png",
+    "docs/screenshots/v0.3.0-rc.1/essentials-mobile.png",
+    "docs/screenshots/v0.3.0-rc.1/essentials.png",
+    "docs/screenshots/v0.3.0-rc.1/home-theater-mobile.png",
+    "docs/screenshots/v0.3.0-rc.1/home-theater.png",
+    "docs/screenshots/v0.3.0-rc.1/reset.png",
+    "docs/screenshots/v0.3.0-rc.1/subtitle-order.png",
     "docs/guide.md", "docs/provenance.md", "docs/ranking.svg", "docs/release-notes.md",
 )
 SOURCES = (
@@ -78,6 +82,33 @@ def check_sources():
     return len(found)
 
 
+def check_release_docs():
+    """Check cross-file release references even after SHA256SUMS is regenerated."""
+    notes = (ROOT / "docs/release-notes.md").read_text("utf-8")
+    match = re.match(r"^# (\d+\.\d+\.\d+(?:-rc\.\d+)?) ", notes)
+    require(match, "Expected the Enhanced version in the release notes heading.")
+    version = match.group(1)
+    tag = "v" + version
+    releases = "https://github.com/tomkimberlin/stremio-enhanced/releases/"
+    apk = f"Stremio-Enhanced-{version}-arm64-v8a.apk"
+    readme = (ROOT / "README.md").read_text("utf-8")
+    guide = (ROOT / "docs/guide.md").read_text("utf-8")
+    security = (ROOT / "SECURITY.md").read_text("utf-8")
+    require(f" · {version} · " in readme and f"Based on {VERSION}" in readme,
+            "Check the Enhanced and upstream versions in the README.")
+    require(f"{releases}download/{tag}/{apk})" in readme and apk + ".sha256" in security,
+            "Check the APK download and verification instructions against the release notes.")
+    for text in (readme, guide, security):
+        require(releases + "tag/" + tag + ")" in text, "Check the release links in the documentation.")
+    images = set()
+    for folder, text in (("", readme), ("docs/", guide)):
+        for path in re.findall(r'(?:src|srcset)="([^"]+\.png)"', text):
+            images.add(folder + path)
+    expected = {path for path in DOCUMENTS if path.endswith(".png")}
+    require(images == expected and all(p.startswith(f"docs/screenshots/{tag}/") for p in images),
+            "Check the README and guide screenshots against the current release and inventory.")
+
+
 def check_base(path):
     path = path.expanduser().absolute()
     require(ROOT not in path.resolve().parents, "Keep the official APK outside the source folder.")
@@ -123,6 +154,7 @@ def main(argv=None):
     report = {"scope": "source preview"}
     try:
         report["verified_files"] = check_sources()
+        check_release_docs()
         if args.base:
             report["base"] = check_base(args.base)
         if args.test:

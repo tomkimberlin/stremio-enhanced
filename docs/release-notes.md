@@ -20,7 +20,7 @@ A fresh installation can run alongside the official app. To restore playback def
 
 | Command | Requirements | Result |
 | --- | --- | --- |
-| `python3 review.py` | Python 3.9+ | Check the source inventory |
+| `python3 review.py` | Python 3.9+ | Check the source inventory, release links and screenshot references |
 | `python3 review.py --test` | Python 3.9+ and JDK 17+ | Run 36 audio checks, 407 format-order checks, 40 playback checks and the README example |
 | `python3 review.py --base "/path/to/base.apk"` | Python 3.9+ and an external file | Compare size and SHA-256 against the original, unmodified input |
 
