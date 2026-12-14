@@ -1,30 +1,43 @@
-# Stremio Enhanced
+# ![Stremio Enhanced](docs/brand/wordmark.svg)
 
-**Unofficial Android TV build · ARM64 · Based on Stremio 1.14.1**
+**Unofficial Stremio for Android TV** · ARM64 · Based on 1.14.1
 
-Skip commentary tracks, rank subtitle formats and give a late next-episode match time to arrive. All three options are off by default.
+Skip commentary, rank subtitle formats and give the next episode time to load. Turn on any combination in **Settings → Enhancements**.
 
 **[Download the APK](https://github.com/tomkimberlin/stremio-enhanced/releases/download/v0.2.0-rc.1/Stremio-Enhanced-0.2.0-rc.1-arm64-v8a.apk)** · [Release notes and checksum](https://github.com/tomkimberlin/stremio-enhanced/releases/tag/v0.2.0-rc.1) · [Verify the download](SECURITY.md)
 
-## Install or update on Android TV
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/screenshots/enhancements-mobile.png">
+  <img src="docs/screenshots/enhancements.png" alt="The Enhancements tab with the autoplay fix on, PGS followed by ASS / SSA and SRT, and commentary avoidance on.">
+</picture>
 
-1. Use an ARM64 TV running Android 7.0 or later. Download the APK above and verify its checksum.
-2. Open the APK with the TV’s package installer. **Stremio Enhanced** installs separately from the official app and uses its own data. If you already have Enhanced, choose **Update** and keep your existing data.
-3. Launch **Stremio Enhanced** and open **Settings → Enhancements**. Turn on **Avoid commentary tracks** to prefer regular audio in the same language.
+## Install or update
 
-This release candidate was evaluated on an Android TV emulator with synthetic episodes. Signed-in playback and physical TVs remain unverified.
+1. [Verify the APK](SECURITY.md) and open it on an ARM64 Android TV running Android 7.0 or later.
+2. Choose **Install** for a separate app alongside Stremio. If you already have Enhanced, choose **Update** to keep your data.
+3. Open **Stremio Enhanced → Settings → Enhancements**. All three options are off by default.
 
-## How it works
+## Audio and autoplay
 
-![English is selected. French PGS is skipped, English ASS wins, and English SRT is the fallback.](docs/ranking.svg)
+**Avoid commentary tracks** prefers regular audio in the same language over commentary or audio description. Manual and saved choices take priority.
 
-For example, rank **PGS → ASS / SSA → SRT**. If the only PGS track is French and the player has chosen English, the first supported English match wins. With no listed match, the player keeps its original choice. Manual selections and Off take priority.
+**Use autoplay fix** keeps a pending transition open while a matching stream loads. Leave normal autoplay on.
 
-| Settings → Enhancements | Default | When you opt in |
-| --- | --- | --- |
-| **Preferred subtitle format** | No preference | Rank up to ten formats. Use the remote to add, move or remove choices. |
-| **Next-episode autoplay** | Stremio default | **Use autoplay fix** allows a pending match to arrive late. Turning off normal autoplay still works. |
-| **Avoid commentary tracks** | Off | Prefer regular audio over identified commentary or audio description. You can still select any track manually. |
+<p align="center">
+  <img width="400" src="docs/screenshots/avoid-commentary.png" alt="Avoid commentary tracks with On checked.">
+  <img width="400" src="docs/screenshots/autoplay.png" alt="Next-episode autoplay with Use autoplay fix checked.">
+</p>
+
+## Subtitle order
+
+Choose up to ten formats. Press **OK** on a ranked format to move or remove it. Here, moving **ASS / SSA** up would put it ahead of **PGS**.
+
+<p align="center">
+  <img width="342" src="docs/screenshots/subtitle-order.png" alt="Subtitle order with ASS / SSA highlighted between PGS and SRT.">
+  <img width="456" src="docs/screenshots/edit-format.png" alt="Edit ASS / SSA with Move up highlighted. The other choices are Move down, Remove format and Back.">
+</p>
+
+Language comes first. With the order shown above, English ASS wins over English SRT when the only PGS track is French. [See the example](docs/guide.md#example-with-english-subtitles).
 
 [Remote guide](docs/guide.md) · [Compatibility and testing](docs/release-notes.md) · [Sources and rights](docs/provenance.md)
 
@@ -38,7 +51,7 @@ With Python 3.9+ and JDK 17+ on your path, run the following command from the re
 python3 review.py --test
 ```
 
-The tests run offline with synthetic tracks and a virtual clock. See [release notes](docs/release-notes.md) for the optional check of the original input APK.
+The tests run offline with synthetic tracks and a virtual clock. We tested playback on an Android TV emulator. Signed-in playback and physical TVs remain unverified. See [release notes](docs/release-notes.md) for the optional check of the original input APK.
 
 ---
 

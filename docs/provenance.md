@@ -6,9 +6,10 @@
 
 - The audio label and language checks, plus the independently written format order, language matching and subtitle format identification used in the emulator test.
 - An independent autoplay reference model, its virtual clock and synthetic checks. The model illustrates the decision. The TV app supplies its own transition lifecycle.
-- A local file verifier, documentation and an original decision diagram.
+- A local file verifier, documentation, an original decision diagram and original SVG branding.
+- Screenshots of the Enhanced controls from a signed-out Android TV emulator at 1920 × 1080. The test build used the same app payload as 0.2.0-rc.1 and a disposable signing key. The captures show the settings panel and individual menus.
 
-No Android application, upstream code, generated host declarations, app-specific patch, native artwork, native UI captures, media files, accounts or signing material are included in the source tree. The review script works without external Python packages. The optional tests use a JDK you provide.
+No Android application, upstream code, generated host declarations, app-specific patch, upstream asset files, playback media, accounts or signing material are included in the source tree. The review script works without external Python packages. The optional tests use a JDK you provide.
 
 ## Reference input
 

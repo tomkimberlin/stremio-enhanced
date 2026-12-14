@@ -1,4 +1,4 @@
-# Using the TV controls
+# <img src="brand/icon.svg" width="36" alt=""> Using the TV controls
 
 [Stremio Enhanced](../README.md) · [Release status](release-notes.md)
 
@@ -7,6 +7,8 @@ Open **Stremio Enhanced** on Android TV. These controls are available in the [re
 ## Avoid commentary tracks
 
 Open **Settings → Enhancements → Avoid commentary tracks → On**. Start a video with the built-in ExoPlayer. When automatic selection lands on commentary or audio description, Enhanced looks for the first supported regular track in the same language.
+
+<img width="500" src="screenshots/avoid-commentary.png" alt="Avoid commentary tracks set to On.">
 
 For example, if the choices are English commentary, French dialogue and English dialogue, the player can switch from the commentary to English dialogue. If French is the only alternative, it keeps the English track.
 
@@ -19,7 +21,18 @@ You can still select commentary manually. Saved audio choices take priority. The
 3. Press **OK** on your first choice. Open the setting again and choose **Add format** for each fallback. A chosen format drops out of the add list.
 4. Select a numbered row, then choose **Move up**, **Move down** or **Remove format**. Each confirmed edit saves immediately. **Back** cancels a highlighted action.
 
+<p align="center">
+  <img width="400" src="screenshots/choose-format.png" alt="PGS highlighted as the first preferred format. No preference is still checked until you press OK.">
+  <img width="400" src="screenshots/add-format.png" alt="Add format with ASS / SSA highlighted. PGS no longer appears because it is already ranked.">
+</p>
+
 The app first follows the player’s automatic language choice. It considers supported, unambiguous embedded tracks in that language. Unknown metadata, forced selections and remembered choices stay with the player. After a provisional choice, a better match can arrive within one 3.5-second window. Seeking, changing the preference, choosing a track manually or switching subtitles off ends that opportunity for the item.
+
+### Example with English subtitles
+
+With **PGS → ASS / SSA → SRT**, a French PGS track cannot displace an English track. If both English formats are available, ASS wins. If neither is available, the player keeps its original selection.
+
+![English is selected. French PGS is skipped, English ASS wins, and English SRT is the fallback.](ranking.svg)
 
 | Format in the menu | What it usually contains |
 | --- | --- |
@@ -40,7 +53,13 @@ A format name does not guarantee that the player can decode every container vari
 
 Open **Settings → Enhancements → Next-episode autoplay → Use autoplay fix**. This keeps an existing transition pending when the previous stream metadata is temporarily absent. It does not choose a different source, force an episode to play, or turn normal autoplay on.
 
+<img width="500" src="screenshots/autoplay.png" alt="Use autoplay fix selected in the Next-episode autoplay menu.">
+
+## Reset your preferences
+
 To turn off just the fix, choose **Stremio default**. To clear only the order, choose **Clear list (No preference)** in the format menu. **Reset enhancements → Restore Stremio defaults** resets all three controls and leaves the regular player settings alone.
+
+<img width="500" src="screenshots/reset.png" alt="Reset enhancements opens with Keep current settings selected. Choose Restore Stremio defaults to confirm.">
 
 ## If something looks wrong
 

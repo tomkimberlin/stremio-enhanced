@@ -17,6 +17,17 @@ BASE = "5c88fd9931e5f2430599c0f915931a18517f509778a3aa0016cc20ea5ee19e28"
 SIZE = 78_091_022
 DOCUMENTS = (
     ".gitattributes", ".gitignore", "README.md", "SECURITY.md", "review.py",
+    "docs/brand/icon.svg",
+    "docs/brand/wordmark.svg",
+    "docs/screenshots/add-format.png",
+    "docs/screenshots/autoplay.png",
+    "docs/screenshots/avoid-commentary.png",
+    "docs/screenshots/choose-format.png",
+    "docs/screenshots/edit-format.png",
+    "docs/screenshots/enhancements.png",
+    "docs/screenshots/enhancements-mobile.png",
+    "docs/screenshots/reset.png",
+    "docs/screenshots/subtitle-order.png",
     "docs/guide.md", "docs/provenance.md", "docs/ranking.svg", "docs/release-notes.md",
 )
 SOURCES = (

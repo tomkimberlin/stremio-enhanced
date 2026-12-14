@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="240" viewBox="0 0 1200 240" role="img" aria-labelledby="title desc">
+  <title id="title">Stremio Enhanced</title>
+  <desc id="desc">Three strokes form a play arrow next to the Stremio Enhanced wordmark.</desc>
+  <defs>
+    <linearGradient id="top" x2="1" y2=".42"><stop stop-color="#adffe8"/><stop offset=".55" stop-color="#5df3cb"/><stop offset="1" stop-color="#48dbde"/></linearGradient>
+    <linearGradient id="base" x1=".12" y1="1" x2=".79" y2=".26"><stop stop-color="#7983ff"/><stop offset=".6" stop-color="#49aff7"/><stop offset="1" stop-color="#3274c7"/></linearGradient>
+    <linearGradient id="night" x2="1" y2=".2"><stop stop-color="#102541"/><stop offset=".58" stop-color="#0b1428"/><stop offset="1" stop-color="#102938"/></linearGradient>
+    <radialGradient id="light" cx=".18" cy=".46" r=".55"><stop stop-color="#18464e" stop-opacity=".47"/><stop offset="1" stop-color="#102741" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="240" rx="26" fill="url(#night)"/>
+  <rect width="1200" height="240" rx="26" fill="url(#light)"/>
+  <g transform="translate(87 40)">
+    <path fill="url(#base)" d="M30 112h33l50-32 16-5 5 17.64L76 130q-6 4-13 4H30a11 11 0 0 1 0-22Z"/>
+    <path fill="url(#top)" d="M30 26h33q7 0 13 4l59 38q8 5 8 12t-8 12l-15 9.66q9-11.66-7-21.66L63 48H30a11 11 0 0 1 0-22Z"/>
+    <path fill="url(#top)" d="M16 69h48q3 0 6 2l14 9-14 9q-3 2-6 2H16a11 11 0 0 1 0-22Z"/>
+  </g>
+  <g transform="translate(260 84)" fill-rule="evenodd">
+  <g fill="#f6f9ff">
+    <path transform="translate(0 0)" d="M53 15C47 5 38 0 26 0 12 0 2 8 2 21c0 12 8 17 22 21 13 3 17 5 17 11 0 5-5 8-13 8-9 0-14-4-18-11L0 58c5 10 15 16 28 16 17 0 28-9 28-22 0-12-8-18-23-22-12-3-16-5-16-10 0-4 4-7 10-7 7 0 12 3 16 9Z"/>
+    <path transform="translate(60 0)" d="M8 6h14v14h14v12H22v20q0 9 9 9l5-1v12q-4 2-10 2C14 74 8 67 8 54V32H0V20h8Z"/>
+    <path transform="translate(103 0)" d="M1 20h14v9c3-7 9-11 18-10v15C21 33 15 38 15 50v23H1Z"/>
+    <path transform="translate(137 0)" d="M54 51H15c2 8 7 12 15 12q8 0 13-6l10 6q-8 12-24 12C12 75 1 63 1 47S12 19 28 19c17 0 28 13 26 32ZM15 41h25q-2-11-12-11-10 0-13 11Z"/>
+    <path transform="translate(196 0)" d="M2 20h14v7q5-8 16-8 12 0 17 9 6-9 17-9c12 0 19 8 19 22v32H71V43q0-11-10-11c-7 0-11 5-11 13v28H36V43q0-11-9-11-11 0-11 13v28H2Z"/>
+    <path transform="translate(288 0)" d="M2 20h14v53H2ZM.5 5a8.5 8.5 0 1 1 17 0 8.5 8.5 0 1 1-17 0Z"/>
+    <path transform="translate(310 0)" d="M1 47a28 28 0 1 1 56 0 28 28 0 1 1-56 0Zm14 0c0 9 6 15 14 15s14-6 14-15-6-15-14-15-14 6-14 15Z"/>
+  </g>
+  <g fill="#76f0ce">
+    <path transform="translate(397 0)" d="M2 1h49v12H15v18h32v12H15v18h37v12H2Z"/>
+    <path transform="translate(455 0)" d="M2 20h12v7q6-8 17-8c13 0 20 8 20 22v32H39V43q0-13-11-13-14 0-14 15v28H2Z"/>
+    <path transform="translate(513 0)" d="M2-2h12v29q6-8 17-8c13 0 20 8 20 22v32H39V43q0-13-11-13-14 0-14 15v28H2Z"/>
+    <path transform="translate(569 0)" d="M43 20h12v53H43v-7q-6 9-17 9C12 75 1 63 1 47s11-28 25-28q11 0 17 9ZM13 47c0 10 6 17 15 17s15-7 15-17-6-17-15-17-15 7-15 17Z"/>
+    <path transform="translate(631 0)" d="M2 20h12v7q6-8 17-8c13 0 20 8 20 22v32H39V43q0-13-11-13-14 0-14 15v28H2Z"/>
+    <path transform="translate(687 0)" d="M52 32 42 38q-4-8-13-8c-9 0-16 7-16 17s7 17 16 17q9 0 13-8l10 6q-7 13-23 13C13 75 1 63 1 47s12-28 28-28q16 0 23 13Z"/>
+    <path transform="translate(741 0)" d="M54 51H15c2 8 7 12 15 12q8 0 13-6l10 6q-8 12-24 12C12 75 1 63 1 47S12 19 28 19c17 0 28 13 26 32ZM15 41h25q-2-11-12-11-10 0-13 11Z"/>
+    <path transform="translate(798 0)" d="M43-2h12v75H43v-7q-6 9-17 9C12 75 1 63 1 47s11-28 25-28q11 0 17 9ZM13 47c0 10 6 17 15 17s15-7 15-17-6-17-15-17-15 7-15 17Z"/>
+  </g>
+  </g>
+</svg>

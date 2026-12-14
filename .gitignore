@@ -19,6 +19,15 @@
 *.mp4
 *.mkv
 *.png
+!/docs/screenshots/add-format.png
+!/docs/screenshots/autoplay.png
+!/docs/screenshots/avoid-commentary.png
+!/docs/screenshots/choose-format.png
+!/docs/screenshots/edit-format.png
+!/docs/screenshots/enhancements.png
+!/docs/screenshots/enhancements-mobile.png
+!/docs/screenshots/reset.png
+!/docs/screenshots/subtitle-order.png
 *.jpg
 *.webp
 *.py[cod]
