@@ -1,20 +1,20 @@
-# 0.3.0-rc.1 · Stremio Enhanced for Android TV
+# 0.3.0-rc.2 · Stremio Enhanced for Android TV
 
 [Overview](../README.md) · [Controls](guide.md) · [Verify the APK](../SECURITY.md)
 
-The release APK is a modified build of Stremio Android TV 1.14.1 for ARM64. Its package ID is `local.tv.se.app` and its Android version code is `104545730`. The GitHub source archives contain the independent playback rules, tests and documentation. They cannot build the APK.
+The release APK is a modified build of Stremio Android TV 1.14.1 for ARM64. Its package ID is `local.tv.se.app` and its Android version code is `104545731`. The GitHub source archives contain the independent playback rules, tests and documentation. They cannot build the APK.
 
-## New in 0.3.0-rc.1
+## New in 0.3.0-rc.2
 
-**Update from the TV.** Open **Settings → Enhancements → Essentials → Update** to check GitHub, download a newer release and verify it. Confirm on Android TV. The first time, Android may ask you to allow installs from Stremio Enhanced. You can cancel during the download.
-
-**Home theater.** Use **Settings group → Home theater** for audio format priority, regular subtitles over SDH, smart forced subtitles, playback diagnostics and optional update notices. All five start off. [Read the remote guide](guide.md#home-theater).
+All ten controls fit on **Settings → Enhancements**. The Essentials and Home theater groups are gone. Highlight a setting to read its hint at the bottom of the screen. For a ranked format list, the hint previews the first three choices. Press **OK** for the full list. [See the remote guide](guide.md).
 
 ## Installation and updates
 
-Install the verified ARM64 APK on Android TV 7.0 or later. For Enhanced 0.1 or 0.2, open this APK and choose **Update** once to get the new button. The app ID and signer match the previous releases. Stop if Android reports a signature conflict. Keep your existing installation and data. Android still displays the upstream version 1.14.1.
+On RC1, select **Settings → Enhancements → Essentials → Update**. On RC2, **Update** sits directly above **Reset enhancements**. Allow installs from Stremio Enhanced if prompted and confirm **Update** in Android’s installer.
 
-A fresh installation can run alongside the official app. To restore playback defaults, choose **Settings → Enhancements → Essentials → Reset enhancements → Restore Stremio defaults**.
+For a fresh install or an upgrade from 0.1 or 0.2, open the verified ARM64 APK on Android TV 7.0 or later. Choose **Update** if Enhanced is already installed. The app ID and signer match the previous releases. Stop if Android reports a signature conflict. Keep your existing installation and data. Android still displays the upstream version 1.14.1.
+
+A fresh installation can run alongside the official app. To restore playback defaults, choose **Settings → Enhancements → Reset enhancements → Restore Stremio defaults**.
 
 ## Check the independent source
 
@@ -30,9 +30,9 @@ Add `--json` for one machine-readable result. Success exits with 0, a failed che
 
 The signed release passed signature, alignment and package checks. Its unsigned contents match the emulator-tested build. The test build used a different signing key.
 
-An offline ARM64 Android TV emulator tested audio ranking, SDH and forced subtitle selection, diagnostics and update notices with synthetic data. The updater rejected a damaged file and installed a higher test build through Android’s confirmation screen. The commentary setting survived relaunch. The test used a simulated release feed.
+All 21 scenarios passed on an offline ARM64 Android TV emulator with synthetic data. With a simulated release feed, the updater recognized the current version, rejected a damaged download and opened Android’s installer for a valid newer test build.
 
-An in-place upgrade from the signed 0.2.0-rc.1 release on NVIDIA Shield TV (Android 11) preserved the installation identity. The installed APK matched the release SHA-256 and the TV launcher resolved. Signed-in playback and a live in-app upgrade to a future version remain untested.
+An in-place upgrade from 0.3.0-rc.1 on NVIDIA Shield TV (Android 11) preserved the app’s UID and original installation time. The installed APK matched the release SHA-256 and the TV launcher resolved. Signed-in playback and an upgrade through the live GitHub feed remain untested.
 
 ### Earlier audio tests on 0.2.0-rc.1
 

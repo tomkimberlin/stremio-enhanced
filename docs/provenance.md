@@ -7,7 +7,7 @@
 - The audio label and language checks, plus the independently written format order, language matching and subtitle format identification used in the emulator test.
 - An independent autoplay reference model, its virtual clock and synthetic checks. The model illustrates the decision. The TV app supplies its own transition lifecycle.
 - A local file verifier, documentation, an original decision diagram and original SVG branding.
-- Screenshots of the 0.3.0-rc.1 settings and menus from a signed-out 1920 × 1080 Android TV emulator. The app payload matched the published build. The emulator used a disposable signing key. Mobile views crop the same screens to the settings rows.
+- Screenshots of the 0.3.0-rc.2 settings and menus from a signed-out 1920 × 1080 Android TV emulator. The app payload matched the published build. The emulator used a disposable signing key. Mobile views crop the same screens to the settings rows.
 
 No Android application, upstream code, generated host declarations, app-specific patch, upstream asset files, playback media, accounts or signing material are included in the source tree. The review script works without external Python packages. The optional tests use a JDK you provide.
 
