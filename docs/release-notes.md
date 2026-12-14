@@ -1,16 +1,18 @@
-# 0.3.0-rc.3 · Stremio Enhanced for Android TV
+# 0.3.0 · Stremio Enhanced for Android TV
 
 [Overview](../README.md) · [Controls](guide.md) · [Verify the APK](../SECURITY.md)
 
-The release APK is a modified build of Stremio Android TV 1.14.1 for ARM64. Its package ID is `local.tv.se.app` and its Android version code is `104545732`. The GitHub source archives contain the independent playback rules, tests and documentation. They cannot build the APK.
+The release APK is a modified build of Stremio Android TV 1.14.1 for ARM64. Its package ID is `local.tv.se.app` and its Android version code is `104545733`. The GitHub source archives contain the independent playback rules, tests and documentation. They cannot build the APK.
 
-## New in 0.3.0-rc.3
+## First stable release
 
-**Next-episode autoplay** now sits below the tab bar with a clear gap. The buttons and text keep their original size. All ten controls and the help line still fit on **Settings → Enhancements**. [See the new layout](guide.md#update-from-the-tv).
+**0.3.0** keeps RC3’s playback behavior, single settings screen and spacing. Open **Settings → Enhancements** to rank audio and subtitle formats, avoid commentary or enable the next-episode autoplay fix. [See all ten controls](guide.md).
+
+Stable installations check for stable updates only. The **Update** button and optional notices both follow this rule. The three 0.3.0 release candidates can update to this build.
 
 ## Installation and updates
 
-On RC1, select **Settings → Enhancements → Essentials → Update**. On RC2 and RC3, **Update** sits directly above **Reset enhancements**. Allow installs from Stremio Enhanced if prompted and confirm **Update** in Android’s installer.
+On RC1, select **Settings → Enhancements → Essentials → Update**. On RC2, RC3 and 0.3.0, **Update** sits directly above **Reset enhancements**. Allow installs from Stremio Enhanced if prompted and confirm **Update** in Android’s installer.
 
 For a fresh install or an upgrade from 0.1 or 0.2, open the verified ARM64 APK on Android TV 7.0 or later. Choose **Update** if Enhanced is already installed. The app ID and signer match the previous releases. Stop if Android reports a signature conflict. Keep your existing installation and data. Android still displays the upstream version 1.14.1.
 
@@ -30,9 +32,9 @@ Add `--json` for one machine-readable result. Success exits with 0, a failed che
 
 The signed release passed signature, alignment and package checks. Its unsigned contents match the emulator-tested build. The test build used a different signing key.
 
-Six Android TV emulator screenshots at 720p and 1080p passed checks for the gap below the tabs, consistent row spacing and a visible help line. Offline tests also covered remote navigation, playback preferences, relaunch and reset. With a simulated release feed, the updater recognized the current version, rejected a damaged download and opened Android’s installer for a valid newer test build.
+Six Android TV emulator screenshots at 720p and 1080p passed checks for the gap below the tabs, consistent row spacing and a visible help line. Offline tests also covered remote navigation, playback preferences, relaunch and reset. The release check selected the newest complete stable ARM64 build and ignored a higher release candidate. With a simulated release feed, the updater recognized the current version, rejected a damaged download and opened Android’s installer for a valid newer test build.
 
-An in-place upgrade from 0.3.0-rc.2 on NVIDIA Shield TV (Android 11) preserved the app’s UID and original installation time. The installed APK matched the release SHA-256 and the TV launcher resolved. Signed-in playback and an upgrade through the live GitHub feed remain untested.
+An in-place upgrade from 0.3.0-rc.3 on NVIDIA Shield TV (Android 11) preserved the app’s UID and original installation time. The installed APK matched the release SHA-256 and the TV launcher resolved. Signed-in playback and an upgrade through the live GitHub feed remain untested.
 
 ### Earlier audio tests on 0.2.0-rc.1
 
