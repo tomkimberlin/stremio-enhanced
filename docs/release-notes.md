@@ -1,18 +1,20 @@
-# 0.2.0-rc.1 · Stremio Enhanced for Android TV
+# 0.3.0-rc.1 · Stremio Enhanced for Android TV
 
 [Overview](../README.md) · [Controls](guide.md) · [Verify the APK](../SECURITY.md)
 
-The release APK is a modified build of Stremio Android TV 1.14.1 for ARM64. Its package ID is `local.tv.se.app` and its Android version code is `104545729`. The GitHub source archives contain the independent playback rules, tests and documentation. They cannot build the APK.
+The release APK is a modified build of Stremio Android TV 1.14.1 for ARM64. Its package ID is `local.tv.se.app` and its Android version code is `104545730`. The GitHub source archives contain the independent playback rules, tests and documentation. They cannot build the APK.
 
-## New in 0.2.0-rc.1
+## New in 0.3.0-rc.1
 
-**Avoid commentary tracks** is an optional setting for the built-in ExoPlayer. It checks for commentary and audio description during automatic selection and prefers a supported regular track in the same language. It starts off, including on upgrades. Manual and saved choices take priority.
+**Update from the TV.** Open **Settings → Enhancements → Essentials → Update** to check GitHub, download a newer release and verify it. Confirm on Android TV. The first time, Android may ask you to allow installs from Stremio Enhanced. You can cancel during the download.
+
+**Home theater.** Use **Settings group → Home theater** for audio format priority, regular subtitles over SDH, smart forced subtitles, playback diagnostics and optional update notices. All five start off. [Read the remote guide](guide.md#home-theater).
 
 ## Installation and updates
 
-Open the verified APK with the TV’s package installer. If you have Enhanced 0.1.0-rc.1, choose **Update**. The package ID and signing certificate match the previous release. Android still reports the base version as 1.14.1. A fresh installation has its own data and runs alongside the official app. To undo the playback changes, choose **Settings → Enhancements → Reset enhancements → Restore Stremio defaults**.
+Install the verified ARM64 APK on Android TV 7.0 or later. For Enhanced 0.1 or 0.2, open this APK and choose **Update** once to get the new button. The app ID and signer match the previous releases. Stop if Android reports a signature conflict. Keep your existing installation and data. Android still displays the upstream version 1.14.1.
 
-Keep your existing client. An update to Enhanced needs the same application ID, a compatible version and a matching signer. Stop on any signature conflict. There is no automatic update channel.
+A fresh installation can run alongside the official app. To restore playback defaults, choose **Settings → Enhancements → Essentials → Reset enhancements → Restore Stremio defaults**.
 
 ## Check the independent source
 
@@ -27,6 +29,12 @@ Add `--json` for one machine-readable result. Success exits with 0, a failed che
 ## Android TV evaluation
 
 The signed release passed signature, alignment and package checks. Its unsigned contents match the emulator-tested build. The test build used a different signing key.
+
+An offline ARM64 Android TV emulator tested audio ranking, SDH and forced subtitle selection, diagnostics and update notices with synthetic data. The updater rejected a damaged file and installed a higher test build through Android’s confirmation screen. The commentary setting survived relaunch. The test used a simulated release feed.
+
+An in-place upgrade from the signed 0.2.0-rc.1 release on NVIDIA Shield TV (Android 11) preserved the installation identity. The installed APK matched the release SHA-256 and the TV launcher resolved. Signed-in playback and a live in-app upgrade to a future version remain untested.
+
+### Earlier audio tests on 0.2.0-rc.1
 
 On an offline Android TV API 34 ARM64 emulator, the built-in player selected “Director’s Comments” in one test clip and “Audio Description” in another. Turning the option on selected the English main mix in both clips, skipping French dialogue. Manually selected commentary stayed selected through a seek. The preference survived a relaunch, and resetting restored the original choices.
 

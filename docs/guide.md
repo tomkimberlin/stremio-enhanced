@@ -2,7 +2,25 @@
 
 [Stremio Enhanced](../README.md) · [Release status](release-notes.md)
 
-Open **Stremio Enhanced** on Android TV. These controls are available in the [release APK](https://github.com/tomkimberlin/stremio-enhanced/releases/tag/v0.2.0-rc.1).
+Open **Stremio Enhanced** on Android TV. These controls are available in the [release APK](https://github.com/tomkimberlin/stremio-enhanced/releases/tag/v0.3.0-rc.1).
+
+The settings group opens on **Essentials** after an app restart. That group has the original playback controls and the new **Update** button. Earlier screenshots below show the same playback menus before the group selector was added.
+
+## Update from the TV
+
+If your current version has no **Update** button, install the release APK once over the existing copy. Choose **Update** when prompted. Keep the installed app and its data.
+
+After that, press **Settings → Enhancements → Essentials → Update** to check GitHub. A newer compatible release downloads automatically. Press **Cancel** during the download to stop it. After verification, confirm **Update** in Android’s installer. On the first run, Android may ask you to open **Settings** and allow installs from **Stremio Enhanced**. Return to Enhanced and try again if the installer closes.
+
+## Home theater
+
+Choose **Settings → Enhancements → Settings group → Home theater**. These optional playback controls apply to the built-in player.
+
+- **Audio format priority** ranks supported mixes in the selected language. Pick a first choice, then reopen the menu to add a fallback. For example, try TrueHD, then DD+, then AAC. Select a ranked format to move or remove it. Device support can differ from receiver passthrough support.
+- **Avoid SDH subtitles** favors ordinary subtitles over captions marked SDH, CC or hearing impaired in the same language. If only captions are available, they stay available. Leave this off if you prefer captions.
+- **Smart forced subtitles** can show just translated dialogue when your audio and subtitles match your primary subtitle language. With French audio and English subtitles, you still get full English subtitles. Leave automatic selection enabled. Track flags, manual choices and saved preferences affect selection.
+- **Playback diagnostics** shows stream information and dropped frames while you watch. Turn it on before starting a video. The overlay refreshes once a second and omits unavailable fields.
+- **Enhanced update notices** checks GitHub when enabled and on later foreground launches after 24 hours. GitHub receives a normal HTTPS request including your network address. The checker sends no playback history or account details. Only pressing **Update** starts a download. Release candidates accept newer candidates and stable versions. Stable builds accept stable releases only.
 
 ## Avoid commentary tracks
 
@@ -57,7 +75,7 @@ Open **Settings → Enhancements → Next-episode autoplay → Use autoplay fix*
 
 ## Reset your preferences
 
-To turn off just the fix, choose **Stremio default**. To clear only the order, choose **Clear list (No preference)** in the format menu. **Reset enhancements → Restore Stremio defaults** resets all three controls and leaves the regular player settings alone.
+To turn off just the fix, choose **Stremio default**. To clear only the order, choose **Clear list (No preference)** in the format menu. **Reset enhancements → Restore Stremio defaults** clears both groups, including the last update check and leaves the regular player settings alone.
 
 <img width="500" src="screenshots/reset.png" alt="Reset enhancements opens with Keep current settings selected. Choose Restore Stremio defaults to confirm.">
 

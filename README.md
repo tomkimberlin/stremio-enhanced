@@ -2,9 +2,9 @@
 
 **Unofficial Stremio for Android TV** · ARM64 · Based on 1.14.1
 
-Skip commentary, rank subtitle formats and give the next episode time to load. Turn on any combination in **Settings → Enhancements**.
+Pick your preferred audio and subtitle formats, skip commentary and keep autoplay working when the next episode loads late. Find the controls in **Settings → Enhancements**.
 
-**[Download the APK](https://github.com/tomkimberlin/stremio-enhanced/releases/download/v0.2.0-rc.1/Stremio-Enhanced-0.2.0-rc.1-arm64-v8a.apk)** · [Release notes and checksum](https://github.com/tomkimberlin/stremio-enhanced/releases/tag/v0.2.0-rc.1) · [Verify the download](SECURITY.md)
+**[Download the APK](https://github.com/tomkimberlin/stremio-enhanced/releases/download/v0.3.0-rc.1/Stremio-Enhanced-0.3.0-rc.1-arm64-v8a.apk)** · [Release notes and checksum](https://github.com/tomkimberlin/stremio-enhanced/releases/tag/v0.3.0-rc.1) · [Verify the download](SECURITY.md)
 
 <picture>
   <source media="(max-width: 600px)" srcset="docs/screenshots/enhancements-mobile.png">
@@ -15,7 +15,18 @@ Skip commentary, rank subtitle formats and give the next episode time to load. T
 
 1. [Verify the APK](SECURITY.md) and open it on an ARM64 Android TV running Android 7.0 or later.
 2. Choose **Install** for a separate app alongside Stremio. If you already have Enhanced, choose **Update** to keep your data.
-3. Open **Stremio Enhanced → Settings → Enhancements**. All three options are off by default.
+3. Coming from 0.1 or 0.2? Install this APK once. For future releases, press **Settings → Enhancements → Essentials → Update**. Enhanced checks GitHub, downloads the newer APK and verifies it. Confirm **Update** on Android TV. The first time, Android may ask you to allow installs from Stremio Enhanced.
+
+## Home theater
+
+Choose **Settings group → Home theater** in Enhancements. Each option starts off.
+
+- Rank audio formats such as TrueHD, DD+ and AAC within your chosen language.
+- Prefer regular subtitles over SDH captions, or use forced subtitles for translated dialogue.
+- Show playback details including HDR, audio channels and dropped frames.
+- Get optional update notices when you open the app. The **Update** button works with notices off.
+
+[Set up Home theater and updates](docs/guide.md#home-theater)
 
 ## Audio and autoplay
 
@@ -51,7 +62,7 @@ With Python 3.9+ and JDK 17+ on your path, run the following command from the re
 python3 review.py --test
 ```
 
-The tests run offline with synthetic tracks and a virtual clock. We tested playback on an Android TV emulator. Signed-in playback and physical TVs remain unverified. See [release notes](docs/release-notes.md) for the optional check of the original input APK.
+The tests run offline with synthetic tracks and a virtual clock. We tested playback on an Android TV emulator. Signed-in playback remains unverified. See [release notes](docs/release-notes.md) for the optional check of the original input APK.
 
 ---
 

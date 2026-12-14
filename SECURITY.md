@@ -1,25 +1,29 @@
 # Verify the Android TV release
 
-Download `Stremio-Enhanced-0.2.0-rc.1-arm64-v8a.apk` and its `.sha256` file from [the release](https://github.com/tomkimberlin/stremio-enhanced/releases/tag/v0.2.0-rc.1). In the download folder on macOS, run the following command.
+Download `Stremio-Enhanced-0.3.0-rc.1-arm64-v8a.apk` and its `.sha256` file from [the release](https://github.com/tomkimberlin/stremio-enhanced/releases/tag/v0.3.0-rc.1). In the download folder on macOS, run the following command.
 
 ```sh
-shasum -a 256 -c Stremio-Enhanced-0.2.0-rc.1-arm64-v8a.apk.sha256
+shasum -a 256 -c Stremio-Enhanced-0.3.0-rc.1-arm64-v8a.apk.sha256
 ```
 
 Compare the APK against these fingerprints. Stop if a value differs or Android reports a signature conflict. Keep any existing installation and its data.
 
 | SHA-256 | Expected value |
 | --- | --- |
-| Release APK | `3e8d9150e75099a4dab2176c1e319326c8aae0e8ff7295aba079850977f12d01` |
+| Release APK | `bceb10b96376b2035e83e73719fbb123200cd948e186ac3d2e58be1f0ee44fe9` |
 | Release signing certificate | `9e3ba1c11de1acced5f4a6f3d4115e657cca81c1bb798270f94ef441a6ca5ab1` |
 
 With Android SDK Build Tools, you can also check the signature and certificate.
 
 ```sh
-apksigner verify --verbose --print-certs Stremio-Enhanced-0.2.0-rc.1-arm64-v8a.apk
+apksigner verify --verbose --print-certs Stremio-Enhanced-0.3.0-rc.1-arm64-v8a.apk
 ```
 
 The checksum detects download errors. For updates, compare the signer with a previously trusted copy. This build has its own signing identity.
+
+## Update from Android TV
+
+The **Update** button checks GitHub for the ARM64 release and its checksum. Enhanced checks the download size, SHA-256, signing certificate, package ID, Android compatibility and higher build number before opening the Android installer. Confirm on the TV. If verification fails, keep the installed app and check the release notes. A release candidate can receive newer candidates and stable versions.
 
 ## Source checks and reports
 
