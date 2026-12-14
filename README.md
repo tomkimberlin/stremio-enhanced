@@ -1,14 +1,14 @@
 # ![Stremio Enhanced](docs/brand/wordmark.svg)
 
-**Unofficial Stremio for Android TV** · 0.3.0-rc.2 · ARM64 · Based on 1.14.1
+**Unofficial Stremio for Android TV** · 0.3.0-rc.3 · ARM64 · Based on 1.14.1
 
-Pick your preferred audio and subtitle formats, skip commentary and keep autoplay working when the next episode loads late. All ten controls now fit on **Settings → Enhancements**. Highlight a row to see its help text.
+Pick your preferred audio and subtitle formats, skip commentary and keep autoplay working when the next episode loads late. Find all ten controls on **Settings → Enhancements**. Highlight a row to see its help text.
 
-**[Download the APK](https://github.com/tomkimberlin/stremio-enhanced/releases/download/v0.3.0-rc.2/Stremio-Enhanced-0.3.0-rc.2-arm64-v8a.apk)** · [Release notes and checksum](https://github.com/tomkimberlin/stremio-enhanced/releases/tag/v0.3.0-rc.2) · [Verify the download](SECURITY.md)
+**[Download the APK](https://github.com/tomkimberlin/stremio-enhanced/releases/download/v0.3.0-rc.3/Stremio-Enhanced-0.3.0-rc.3-arm64-v8a.apk)** · [Release notes and checksum](https://github.com/tomkimberlin/stremio-enhanced/releases/tag/v0.3.0-rc.3) · [Verify the download](SECURITY.md)
 
 <picture>
-  <source media="(max-width: 600px)" srcset="docs/screenshots/v0.3.0-rc.2/enhancements-mobile.png">
-  <img src="docs/screenshots/v0.3.0-rc.2/enhancements.png" alt="The single Enhancements screen with Update selected and all ten controls visible.">
+  <source media="(max-width: 600px)" srcset="docs/screenshots/v0.3.0-rc.3/enhancements-mobile.png">
+  <img src="docs/screenshots/v0.3.0-rc.3/enhancements.png" alt="Enhancements with space above Next-episode autoplay, Update selected and all ten controls visible.">
 </picture>
 
 ## Install or update
@@ -22,8 +22,8 @@ Pick your preferred audio and subtitle formats, skip commentary and keep autopla
 **Audio format priority** lets you rank mixes in your selected language. In this example, Enhanced tries TrueHD first and falls back to DD+.
 
 <p align="center">
-  <img width="334" src="docs/screenshots/v0.3.0-rc.2/audio-priority.png" alt="TrueHD highlighted while picking an audio format.">
-  <img width="486" src="docs/screenshots/v0.3.0-rc.2/audio-order.png" alt="TrueHD ranked first, with DD+ as the fallback.">
+  <img width="334" src="docs/screenshots/v0.3.0-rc.3/audio-priority.png" alt="TrueHD highlighted while picking an audio format.">
+  <img width="486" src="docs/screenshots/v0.3.0-rc.3/audio-order.png" alt="TrueHD ranked first, with DD+ as the fallback.">
 </p>
 
 Prefer regular subtitles over SDH captions, show forced subtitles for translated dialogue, or check HDR, audio channels and dropped frames during playback. Optional update notices work independently of the **Update** button.
@@ -37,8 +37,8 @@ Prefer regular subtitles over SDH captions, show forced subtitles for translated
 **Use autoplay fix** keeps a pending transition open while a matching stream loads. Leave normal autoplay on.
 
 <p align="center">
-  <img width="400" src="docs/screenshots/v0.3.0-rc.2/avoid-commentary.png" alt="Avoid commentary tracks with On checked.">
-  <img width="400" src="docs/screenshots/v0.3.0-rc.2/autoplay.png" alt="Next-episode autoplay with Use autoplay fix checked.">
+  <img width="400" src="docs/screenshots/v0.3.0-rc.3/avoid-commentary.png" alt="Avoid commentary tracks with On checked.">
+  <img width="400" src="docs/screenshots/v0.3.0-rc.3/autoplay.png" alt="Next-episode autoplay with Use autoplay fix checked.">
 </p>
 
 ## Subtitle order
@@ -46,8 +46,8 @@ Prefer regular subtitles over SDH captions, show forced subtitles for translated
 Choose up to ten formats. Press **OK** on a ranked format to move or remove it. Here, moving **ASS / SSA** up would put it ahead of **PGS**.
 
 <p align="center">
-  <img width="342" src="docs/screenshots/v0.3.0-rc.2/subtitle-order.png" alt="Subtitle order with ASS / SSA highlighted between PGS and SRT.">
-  <img width="456" src="docs/screenshots/v0.3.0-rc.2/edit-format.png" alt="Edit ASS / SSA with Move up highlighted. The other choices are Move down, Remove format and Back.">
+  <img width="342" src="docs/screenshots/v0.3.0-rc.3/subtitle-order.png" alt="Subtitle order with ASS / SSA highlighted between PGS and SRT.">
+  <img width="456" src="docs/screenshots/v0.3.0-rc.3/edit-format.png" alt="Edit ASS / SSA with Move up highlighted. The other choices are Move down, Remove format and Back.">
 </p>
 
 Language comes first. With the order shown above, English ASS wins over English SRT when the only PGS track is French. [See the example](docs/guide.md#example-with-english-subtitles).

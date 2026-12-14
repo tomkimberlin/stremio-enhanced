@@ -2,9 +2,9 @@
 
 [Stremio Enhanced](../README.md) · [Release status](release-notes.md)
 
-Open **Stremio Enhanced** on Android TV. These controls are available in the [release APK](https://github.com/tomkimberlin/stremio-enhanced/releases/tag/v0.3.0-rc.2).
+Open **Stremio Enhanced** on Android TV. These controls are available in the [release APK](https://github.com/tomkimberlin/stremio-enhanced/releases/tag/v0.3.0-rc.3).
 
-Open **Settings → Enhancements**. Move up and down with the remote to see help for each row. Press **OK** to change a setting and **Back** to cancel a highlighted choice. Your saved preferences carry over from RC1. A fresh install uses Stremio’s playback defaults, with no ranked formats and all optional switches off. The screenshots show example preferences.
+Open **Settings → Enhancements**. Move up and down with the remote to see help for each row. Press **OK** to change a setting and **Back** to cancel a highlighted choice. Your saved preferences carry over from RC1 and RC2. A fresh install uses Stremio’s playback defaults, with no ranked formats and all optional switches off. The screenshots show example preferences.
 
 ## Update from the TV
 
@@ -13,8 +13,8 @@ Select **Update** beside the installed version, directly above **Reset enhanceme
 Enhanced checks GitHub and downloads a newer compatible release when available. Press **Cancel** during the download to stop it. After verification, confirm **Update** in Android’s installer. The first time, Android may ask you to allow installs from **Stremio Enhanced**. Return to the app and try again if the installer closes.
 
 <picture>
-  <source media="(max-width: 600px)" srcset="screenshots/v0.3.0-rc.2/enhancements-mobile.png">
-  <img src="screenshots/v0.3.0-rc.2/enhancements.png" alt="Update highlighted beside the installed version on the single settings screen.">
+  <source media="(max-width: 600px)" srcset="screenshots/v0.3.0-rc.3/enhancements-mobile.png">
+  <img src="screenshots/v0.3.0-rc.3/enhancements.png" alt="Update highlighted beside the installed version on the single settings screen.">
 </picture>
 
 ## Rank audio formats
@@ -22,8 +22,8 @@ Enhanced checks GitHub and downloads a newer compatible release when available. 
 Open **Settings → Enhancements → Audio format priority** and select your first choice. Reopen the menu, select **Add audio format** and pick a fallback. Press **OK** on a ranked format to move or remove it. Here, TrueHD is first and DD+ is second. The player considers supported mixes in your selected language. Receiver passthrough support may vary.
 
 <p align="center">
-  <img width="334" src="screenshots/v0.3.0-rc.2/audio-priority.png" alt="TrueHD highlighted in Audio format priority before a choice is saved.">
-  <img width="486" src="screenshots/v0.3.0-rc.2/audio-order.png" alt="Saved audio order with TrueHD first and DD+ second.">
+  <img width="334" src="screenshots/v0.3.0-rc.3/audio-priority.png" alt="TrueHD highlighted in Audio format priority before a choice is saved.">
+  <img width="486" src="screenshots/v0.3.0-rc.3/audio-order.png" alt="Saved audio order with TrueHD first and DD+ second.">
 </p>
 
 ## Subtitles, diagnostics and notices
@@ -37,7 +37,7 @@ Open **Settings → Enhancements → Audio format priority** and select your fir
 
 Open **Settings → Enhancements → Avoid commentary tracks → On**. Start a video with the built-in ExoPlayer. When automatic selection lands on commentary or audio description, Enhanced looks for the first supported regular track in the same language.
 
-<img width="500" src="screenshots/v0.3.0-rc.2/avoid-commentary.png" alt="Avoid commentary tracks set to On.">
+<img width="500" src="screenshots/v0.3.0-rc.3/avoid-commentary.png" alt="Avoid commentary tracks set to On.">
 
 For example, if the choices are English commentary, French dialogue and English dialogue, the player can switch from the commentary to English dialogue. If French is the only alternative, it keeps the English track.
 
@@ -51,15 +51,15 @@ You can still select commentary manually. Saved audio choices take priority. The
 4. Select a numbered row, then choose **Move up**, **Move down** or **Remove format**. Each confirmed edit saves immediately. **Back** cancels a highlighted action.
 
 <p align="center">
-  <img width="400" src="screenshots/v0.3.0-rc.2/choose-format.png" alt="PGS highlighted as the first preferred format. No preference is still checked until you press OK.">
-  <img width="400" src="screenshots/v0.3.0-rc.2/add-format.png" alt="Add format with ASS / SSA highlighted. PGS no longer appears because it is already ranked.">
+  <img width="400" src="screenshots/v0.3.0-rc.3/choose-format.png" alt="PGS highlighted as the first preferred format. No preference is still checked until you press OK.">
+  <img width="400" src="screenshots/v0.3.0-rc.3/add-format.png" alt="Add format with ASS / SSA highlighted. PGS no longer appears because it is already ranked.">
 </p>
 
 Highlight **Preferred subtitle format** to preview the first three choices at the bottom of the screen. Press **OK** to see the full list.
 
 <picture>
-  <source media="(max-width: 600px)" srcset="screenshots/v0.3.0-rc.2/ranked-mobile.png">
-  <img src="screenshots/v0.3.0-rc.2/ranked.png" alt="Preferred subtitle format highlighted with PGS, ASS / SSA and SRT shown in order below Reset.">
+  <source media="(max-width: 600px)" srcset="screenshots/v0.3.0-rc.3/ranked-mobile.png">
+  <img src="screenshots/v0.3.0-rc.3/ranked.png" alt="Preferred subtitle format highlighted with PGS, ASS / SSA and SRT shown in order below Reset.">
 </picture>
 
 The app first follows the player’s automatic language choice. It considers supported, unambiguous embedded tracks in that language. Unknown metadata, forced selections and remembered choices stay with the player. After a provisional choice, a better match can arrive within one 3.5-second window. Seeking, changing the preference, choosing a track manually or switching subtitles off ends that opportunity for the item.
@@ -89,13 +89,13 @@ A format name does not guarantee that the player can decode every container vari
 
 Open **Settings → Enhancements → Next-episode autoplay → Use autoplay fix**. This keeps an existing transition pending when the previous stream metadata is temporarily absent. It does not choose a different source, force an episode to play, or turn normal autoplay on.
 
-<img width="500" src="screenshots/v0.3.0-rc.2/autoplay.png" alt="Use autoplay fix selected in the Next-episode autoplay menu.">
+<img width="500" src="screenshots/v0.3.0-rc.3/autoplay.png" alt="Use autoplay fix selected in the Next-episode autoplay menu.">
 
 ## Reset your preferences
 
 To turn off just the fix, choose **Stremio default**. To clear only the order, choose **Clear list (No preference)** in the format menu. **Reset enhancements → Restore Stremio defaults** resets all enhancements, including the last update check. Regular player settings stay the same.
 
-<img width="500" src="screenshots/v0.3.0-rc.2/reset.png" alt="Reset enhancements opens with Keep current settings selected. Choose Restore Stremio defaults to confirm.">
+<img width="500" src="screenshots/v0.3.0-rc.3/reset.png" alt="Reset enhancements opens with Keep current settings selected. Choose Restore Stremio defaults to confirm.">
 
 ## If something looks wrong
 
